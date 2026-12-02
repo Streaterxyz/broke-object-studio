@@ -184,8 +184,8 @@
 
     /* ---------- Edition 01 band ----------
        First thing after the lens: the lighter on a black stage. The
-       renders fade to #050505 at their edges, so the image has no frame
-       and the object reads as lit in the room. Scrolling through the
+       renders sit on flat #050505 (the page colour) with no spotlight,
+       so the image has no frame. Scrolling through the
        band crossfades closed → lid open. */
     .ed01-band {
       position: relative;
@@ -232,9 +232,6 @@
     .ed01-stage img {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
       transition: opacity .45s ease;
-      /* Feather the square render into the page so no frame edge shows. */
-      -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
-      mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
     }
     .ed01-stage img.open { opacity: var(--open, 0); transition: none; }
     .ed01-stage.swap img { opacity: 0; transition: opacity .2s ease; }

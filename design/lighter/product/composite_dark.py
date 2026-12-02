@@ -1,11 +1,11 @@
-"""Lay the transparent passes on a near-black stage for the home page Edition 01 band.
+"""Lay the transparent passes on flat page black for the home page Edition 01 band.
 
 python3 design/lighter/product/composite_dark.py  ->  assets/ed01/<finish>-<shot>.jpg
 
-Edges fade to the site background (#050505) so the image sits on the page with no visible frame.
+The backdrop is the site background (#050505) with no spotlight, so the image has no visible frame.
 """
 import os
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PASSES = os.path.join(HERE, 'passes')
@@ -14,14 +14,10 @@ os.makedirs(OUT, exist_ok=True)
 N = 1620
 SIZE = 1200
 EDGE = (5, 5, 5)
-LIFT = (46, 46, 48)
 
 def backdrop():
-    bg = Image.new('RGB', (N, N), EDGE)
-    glow = Image.new('L', (N, N), 0)
-    ImageDraw.Draw(glow).ellipse((N * .16, N * .10, N * .84, N * .86), fill=255)
-    glow = glow.filter(ImageFilter.GaussianBlur(N * .16))
-    return Image.composite(Image.new('RGB', (N, N), LIFT), bg, glow)
+    # Flat page black: no spotlight, the object sits straight on the site background.
+    return Image.new('RGB', (N, N), EDGE)
 
 def floor_shadow(path):
     """Keep only the darkest contact shadow; on a black stage the soft falloff reads as haze."""
