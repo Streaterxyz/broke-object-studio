@@ -181,6 +181,75 @@
     @media (max-width: 800px) {
       .intro-band { grid-template-columns: 1fr; }
     }
+
+    /* ---------- Edition 01 band ----------
+       First thing after the lens: the lighter on a black stage. The
+       renders fade to #050505 at their edges, so the image has no frame
+       and the object reads as lit in the room. Scrolling through the
+       band crossfades closed → lid open. */
+    .ed01-band {
+      position: relative;
+      min-height: calc(100vh - var(--strip-h));
+      max-width: var(--maxw); margin: 0 auto;
+      padding: clamp(48px, 8vh, 96px) var(--gutter);
+      display: grid; grid-template-columns: 5fr 7fr;
+      gap: clamp(24px, 5vw, 80px); align-items: center;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .ed01-copy .num {
+      font-family: var(--display); font-size: 12px; letter-spacing: 0.32em;
+      text-transform: uppercase; color: var(--ink-dim); margin-bottom: 22px;
+    }
+    .ed01-copy h2 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(44px, 6.4vw, 92px); line-height: 0.95; letter-spacing: -0.01em;
+    }
+    .ed01-copy h2 em { font-family: var(--display); font-weight: 300; font-style: italic; }
+    .ed01-copy p {
+      margin-top: 26px; max-width: 36ch;
+      font-size: 14px; line-height: 1.65; color: var(--ink-dim);
+    }
+    .ed01-meta {
+      margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--hairline);
+      display: flex; justify-content: space-between; gap: 16px; max-width: 420px;
+      font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-dim);
+    }
+    .ed01-meta strong { color: var(--ink); font-weight: 400; }
+    .ed01-finishes { margin-top: 22px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .ed01-finishes .chip { gap: 8px; min-height: 40px; }
+    .ed01-finishes .chip[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+    .ed01-finishes .chip:hover { color: var(--ink); }
+    .ed01-finishes .swatch { width: 10px; height: 10px; border-radius: 50%; }
+    .ed01-finishes [data-cw="brass"] .swatch { background: linear-gradient(135deg, #d4a857, #8d6d2c); }
+    .ed01-finishes [data-cw="onyx"]  .swatch { background: linear-gradient(135deg, #2a2a2a, #050505); box-shadow: inset 0 0 0 1px var(--ink-faint); }
+    .ed01-finishes [data-cw="steel"] .swatch { background: linear-gradient(135deg, #c8c8c8, #6e6e6e); }
+    .ed01-cta { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .ed01-stage {
+      position: relative; aspect-ratio: 1; width: 100%;
+      max-height: calc(100vh - var(--strip-h) - 48px); justify-self: center;
+    }
+    .ed01-stage img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+      transition: opacity .45s ease;
+      /* Feather the square render into the page so no frame edge shows. */
+      -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
+      mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
+    }
+    .ed01-stage img.open { opacity: var(--open, 0); transition: none; }
+    .ed01-stage.swap img { opacity: 0; transition: opacity .2s ease; }
+    .ed01-stage .tag {
+      position: absolute; right: 4%; bottom: 6%;
+      font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-dim);
+    }
+
+    @media (max-width: 800px) {
+      .ed01-band { grid-template-columns: 1fr; min-height: 0; gap: 8px; padding-top: 24px; }
+      .ed01-stage { order: -1; max-height: none; }
+      .ed01-meta { max-width: none; }
+      .ed01-cta { flex-direction: column; }
+      .ed01-cta .btn { width: 100%; white-space: nowrap; }
+    }
   </style>
 </head>
 <body class="no-cursor">
@@ -273,6 +342,32 @@
       </div>
     </div>
 
+    <section class="ed01-band" id="edition-01" aria-labelledby="ed01-title">
+      <div class="ed01-copy">
+        <div class="num">Edition 01 — Object</div>
+        <h2 id="ed01-title">The <em>Lighter</em></h2>
+        <p>A small flame, kept in brushed metal. Struck by thumb, closed with a click, numbered by edition. Fifty of each finish, made once.</p>
+        <div class="ed01-meta">
+          <span>Pre-order · 50 per finish</span>
+          <strong data-ed01-price>$499 AUD</strong>
+        </div>
+        <div class="ed01-finishes" role="group" aria-label="Finish">
+          <button class="chip" type="button" data-cw="brass" aria-pressed="false"><span class="swatch"></span>Brass</button>
+          <button class="chip" type="button" data-cw="onyx" aria-pressed="true"><span class="swatch"></span>Onyx</button>
+          <button class="chip" type="button" data-cw="steel" aria-pressed="false"><span class="swatch"></span>Steel</button>
+        </div>
+        <div class="ed01-cta">
+          <button class="btn" type="button" data-ed01-add disabled>Pre-order — <span data-ed01-finish>Onyx</span></button>
+          <a class="btn ghost" href="/release/ed-01/">Enter the object</a>
+        </div>
+      </div>
+      <div class="ed01-stage" data-ed01-stage>
+        <img class="closed" src="/assets/ed01/onyx-03-closed.jpg" alt="BROKE Edition 01 lighter in Onyx, lid closed" width="1200" height="1200" loading="lazy" decoding="async" />
+        <img class="open" src="/assets/ed01/onyx-03-open.jpg" alt="" aria-hidden="true" width="1200" height="1200" loading="lazy" decoding="async" />
+        <span class="tag" data-ed01-tag>( Onyx )</span>
+      </div>
+    </section>
+
     <section class="intro-band">
       <div>
         <div class="num">Issue 01 — 2026</div>
@@ -307,6 +402,7 @@
         document.getElementById("hero-ui").style.transition = "opacity .4s";
         document.getElementById("cursor-label").classList.remove("show");
         document.getElementById("cursor-label").style.display = "none";
+        document.getElementById("hint").classList.add("hide");
       }
     };
     window.addEventListener("scroll", tryMountChrome, { passive: true });
@@ -349,6 +445,100 @@
         turb.setAttribute("seed", String(seeds[k]));
         if (turbLens) turbLens.setAttribute("seed", String(seedsLens[k]));
       }, 80);
+    }
+  </script>
+
+  <script type="module">
+    // ---------- Edition 01 band ----------
+    import { addAndOpen, toast } from "/assets/cart.js";
+    import { getProduct, formatMoney } from "/assets/shopify.js";
+
+    const band = document.getElementById("edition-01");
+    const stage = band.querySelector("[data-ed01-stage]");
+    const imgClosed = stage.querySelector("img.closed");
+    const imgOpen = stage.querySelector("img.open");
+    const tag = band.querySelector("[data-ed01-tag]");
+    const chips = [...band.querySelectorAll(".ed01-finishes .chip")];
+    const addBtn = band.querySelector("[data-ed01-add]");
+    const finishLabel = band.querySelector("[data-ed01-finish]");
+    const priceLabel = band.querySelector("[data-ed01-price]");
+    const titleCase = (s) => s[0].toUpperCase() + s.slice(1);
+    let finish = "onyx";
+    let edition = null;
+
+    // Warm the other finishes once the band is near, so chip swaps are instant.
+    new IntersectionObserver((entries, io) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      for (const f of ["brass", "onyx", "steel"])
+        for (const s of ["03-closed", "03-open"]) new Image().src = `/assets/ed01/${f}-${s}.jpg`;
+    }, { rootMargin: "100% 0px" }).observe(band);
+
+    const variantFor = (f) => edition?.variants.edges.map((e) => e.node)
+      .find((v) => v.title.toLowerCase() === f);
+
+    function syncPreorder() {
+      const v = variantFor(finish);
+      finishLabel.textContent = v && !v.availableForSale ? `${titleCase(finish)} sold out` : titleCase(finish);
+      addBtn.disabled = !v || !v.availableForSale;
+      if (v) priceLabel.textContent = `${formatMoney(v.price.amount, v.price.currencyCode)} ${v.price.currencyCode}`;
+    }
+
+    function setFinish(f) {
+      if (f === finish) return;
+      finish = f;
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.cw === f)));
+      stage.classList.add("swap");
+      setTimeout(() => {
+        imgClosed.src = `/assets/ed01/${f}-03-closed.jpg`;
+        imgOpen.src = `/assets/ed01/${f}-03-open.jpg`;
+        imgClosed.alt = `BROKE Edition 01 lighter in ${titleCase(f)}, lid closed`;
+        tag.textContent = `( ${titleCase(f)} )`;
+        stage.classList.remove("swap");
+      }, 200);
+      syncPreorder();
+    }
+    chips.forEach((c) => c.addEventListener("click", () => setFinish(c.dataset.cw)));
+
+    getProduct("broke-edition-01-lighter")
+      .then((p) => { edition = p; syncPreorder(); })
+      .catch((err) => console.error("Edition 01 product unavailable", err));
+
+    // The lid's own click plays as the piece goes into the bag.
+    const lidClick = new Audio("/assets/audio/ed01/open.wav");
+    lidClick.preload = "none";
+    lidClick.volume = 0.5;
+    addBtn.addEventListener("click", async () => {
+      const v = variantFor(finish);
+      if (!v) return;
+      lidClick.currentTime = 0;
+      lidClick.play().catch(() => {});
+      addBtn.disabled = true;
+      try {
+        await addAndOpen(v.id, 1);
+      } catch (err) {
+        console.error(err);
+        toast("Couldn't add to bag. Try again.");
+      } finally {
+        syncPreorder();
+      }
+    });
+
+    // Scroll through the band: the lid opens as the band crosses the
+    // middle of the screen. Reduced motion keeps it closed.
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const r = stage.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        const mid = (r.top + r.height / 2) / vh; // 1 = stage centre at bottom edge, 0 = at top
+        stage.style.setProperty("--open", smooth(0.66, 0.56, mid).toFixed(3));
+      };
+      window.addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener("resize", update);
+      update();
     }
   </script>
 

@@ -179,6 +179,8 @@ for cw in ['brass', 'onyx', 'steel']:
     shoot(f'{cw}-01-hero', (2.6, -8.6, 1.5), (0, 0, -.02), 120, rot=math.radians(-8))
     shoot(f'{cw}-02-front', (0, -9.4, .05), (0, 0, -.02), 115)
     shoot(f'{cw}-03-open', (2.4, -8.4, 2.1), (-.12, 0, .2), 100, lid=-1.78, rot=math.radians(-10))
+    # Same camera as 03-open with the lid shut: the home page crossfades the pair.
+    shoot(f'{cw}-03-closed', (2.4, -8.4, 2.1), (-.12, 0, .2), 100, rot=math.radians(-10))
     shoot(f'{cw}-04-detail', (1.1, -3.4, .15), (.06, 0, -.40), 105, rot=math.radians(-14))
 
 # Trio: duplicate the assembly twice with their own material copies.
