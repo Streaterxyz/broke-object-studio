@@ -340,9 +340,9 @@
     </section>
 
     <div class="release-cta" data-scene="6">
-      <div class="price">Edition 01 · <strong>$420 AUD</strong></div>
-      <a class="btn" href="#" data-cta-add>Reserve — 1 of 250</a>
-      <div class="price" style="opacity: 0.6">Free local delivery · Marrickville</div>
+      <div class="price">Edition 01 · <strong data-cta-price>$499 AUD</strong></div>
+      <button class="btn" type="button" data-cta-add disabled>Pre-order — <span data-cta-finish>Onyx</span></button>
+      <div class="price" style="opacity: 0.6">Pre-order · 50 per finish</div>
     </div>
   </main>
 
@@ -385,6 +385,8 @@
     import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
     import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     import { LighterAudio } from "/assets/lighter-audio.js?v=mobile-playback-2";
+    import { addAndOpen, toast } from "/assets/cart.js";
+    import { getProduct, formatMoney } from "/assets/shopify.js";
 
     const lighterAudio = new LighterAudio(document.querySelector('[data-sound-toggle]'));
 
@@ -571,7 +573,42 @@
           b.setAttribute("aria-pressed", b.dataset.cw === currentCW ? "true" : "false");
         });
         applyColourway();
+        syncPreorder();
       });
+    });
+
+    /* ---------- PRE-ORDER ---------- */
+    const ctaBtn = document.querySelector("[data-cta-add]");
+    const ctaFinish = document.querySelector("[data-cta-finish]");
+    const ctaPrice = document.querySelector("[data-cta-price]");
+    let edition = null;
+    function variantFor(cw) {
+      return edition?.variants.edges.map((e) => e.node)
+        .find((v) => v.title.toLowerCase() === cw);
+    }
+    function syncPreorder() {
+      const name = currentCW[0].toUpperCase() + currentCW.slice(1);
+      const v = variantFor(currentCW);
+      ctaFinish.textContent = v && !v.availableForSale ? `${name} sold out` : name;
+      ctaBtn.disabled = !v || !v.availableForSale;
+      if (v) ctaPrice.textContent = `${formatMoney(v.price.amount, v.price.currencyCode)} ${v.price.currencyCode}`;
+    }
+    getProduct("broke-edition-01-lighter").then((p) => {
+      edition = p;
+      syncPreorder();
+    }).catch((err) => console.error("Edition 01 product unavailable", err));
+    ctaBtn.addEventListener("click", async () => {
+      const v = variantFor(currentCW);
+      if (!v) return;
+      ctaBtn.disabled = true;
+      try {
+        await addAndOpen(v.id, 1);
+      } catch (err) {
+        console.error(err);
+        toast("Couldn't add to bag. Try again.");
+      } finally {
+        syncPreorder();
+      }
     });
 
     // Tapered translucent flame envelopes, rooted at the visible burner.
